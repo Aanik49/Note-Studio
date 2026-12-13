@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.NoteStudio" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <!-- A translucent window gets no system launch screen (Android 12+ cannot draw our splash
+             there), so the app's splash is the first thing drawn. -->
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+</resources>

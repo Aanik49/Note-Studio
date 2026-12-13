@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Note Studio</string>
+    <string name="widget_quick_name">Quick note</string>
+    <string name="widget_sticky_name">Sticky note</string>
+    <string name="widget_checklist_name">Checklist</string>
+    <string name="widget_quick">Start a note or checklist</string>
+    <string name="widget_sticky">Keep one note on the home screen</string>
+    <string name="widget_checklist">Keep one checklist on the home screen</string>
+</resources>
