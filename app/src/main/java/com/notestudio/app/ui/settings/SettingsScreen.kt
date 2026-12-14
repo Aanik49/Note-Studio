@@ -3,6 +3,7 @@ package com.notestudio.app.ui.settings
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.widget.Toast
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -56,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notestudio.app.NoteStudioApp
+import com.notestudio.app.ads.Ads
 import com.notestudio.app.data.Backup
 import com.notestudio.app.data.BackupException
 import com.notestudio.app.data.prefs.Appearance
@@ -67,6 +69,7 @@ import com.notestudio.app.reminders.Reminders
 import com.notestudio.app.security.AUTO_LOCK_CHOICES
 import com.notestudio.app.security.isValidPin
 import com.notestudio.app.ui.components.card
+import com.notestudio.app.ui.premium.status
 import com.notestudio.app.ui.security.biometricAvailable
 import com.notestudio.app.ui.security.rememberPinGuard
 import com.notestudio.app.ui.theme.LocalAppColors
@@ -83,7 +86,7 @@ import java.time.LocalDate
 private const val MIN_PASSWORD = 6
 
 @Composable
-fun SettingsScreen(insets: PaddingValues, onTrash: () -> Unit) {
+fun SettingsScreen(insets: PaddingValues, onTrash: () -> Unit, onPremium: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as NoteStudioApp
     val appLock = app.appLock
@@ -96,6 +99,8 @@ fun SettingsScreen(insets: PaddingValues, onTrash: () -> Unit) {
         app.scope.launch { app.appearance.change(transform) }
     }
     val guard = rememberPinGuard()
+    val plan by app.billing.plan.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current
     // Uris as text, so they survive rotation. Passwords are deliberately not saved.
     var exportTo by rememberSaveable { mutableStateOf<String?>(null) }
     var needsPassword by rememberSaveable { mutableStateOf(false) }
@@ -134,6 +139,14 @@ fun SettingsScreen(insets: PaddingValues, onTrash: () -> Unit) {
     ) {
         Text("Settings", color = colors.heading, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Text("Make Note Studio yours", color = colors.muted, fontSize = 14.sp)
+
+        Section("Premium") {
+            Item("👑", "Premium", plan?.status, chevron = true, onClick = onPremium)
+            if (Ads.hasPrivacyOptions) {
+                Divider()
+                Item("🛡️", "Ad privacy choices") { activity?.let(Ads::showPrivacyOptions) }
+            }
+        }
 
         Section("Appearance") {
             Choice("Theme", ThemeMode.entries.map { it to it.label }, look.theme) { pick -> change { it.copy(theme = pick) } }

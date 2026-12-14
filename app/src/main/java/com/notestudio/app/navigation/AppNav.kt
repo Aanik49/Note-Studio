@@ -50,9 +50,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.notestudio.app.NoteStudioApp
 import com.notestudio.app.R
+import com.notestudio.app.ads.AdBanner
 import com.notestudio.app.data.prefs.OnboardingPrefs
 import com.notestudio.app.domain.Note
 import com.notestudio.app.domain.NoteType
+import com.notestudio.app.domain.Plan
 import com.notestudio.app.ui.calendar.CalendarScreen
 import com.notestudio.app.ui.checklist.ChecklistScreen
 import com.notestudio.app.ui.checklist.ChecklistViewModel
@@ -70,6 +72,7 @@ import com.notestudio.app.ui.notes.NoteListScreen
 import com.notestudio.app.ui.notes.TrashScreen
 import com.notestudio.app.ui.onboarding.OnboardingScreen
 import com.notestudio.app.ui.onboarding.SplashScreen
+import com.notestudio.app.ui.premium.PremiumScreen
 import com.notestudio.app.ui.search.SearchScreen
 import com.notestudio.app.ui.theme.LocalAppColors
 import com.notestudio.app.ui.theme.LocalAppearance
@@ -95,6 +98,10 @@ private const val LIST = "list"
 private const val TRASH = "trash"
 private const val SEARCH = "search"
 private const val FOLDER = "folder"
+private const val PREMIUM = "premium"
+
+// Never the editor, checklists or anywhere a private note is opened.
+private val AD_ROUTES = setOf(Tab.FOLDERS.route, Tab.CALENDAR.route)
 
 private fun optional(name: String) = navArgument(name) {
     type = NavType.StringType
@@ -197,6 +204,7 @@ private fun MainScreen(openNoteId: String?, newType: String?) {
     )
 
     val guard = rememberPinGuard()
+    val plan by app.billing.plan.collectAsStateWithLifecycle()
 
     // A tapped reminder or widget. Saveable, so coming back to this screen does not open the note again.
     var opened by rememberSaveable { mutableStateOf(false) }
@@ -213,7 +221,12 @@ private fun MainScreen(openNoteId: String?, newType: String?) {
     Scaffold(
         containerColor = LocalAppColors.current.background,
         bottomBar = {
-            if (Tab.entries.any { it.route == route }) BottomBar(route.orEmpty(), ::openTab)
+            if (Tab.entries.any { it.route == route }) {
+                Column(Modifier.background(LocalAppColors.current.background)) {
+                    if (route in AD_ROUTES && plan?.let { !it.isPremium } == true) AdBanner()
+                    BottomBar(route.orEmpty(), ::openTab)
+                }
+            }
         },
     ) { insets ->
         NavHost(navController, startDestination = Tab.NOTES.route, modifier = Modifier.fillMaxSize()) {
@@ -228,6 +241,7 @@ private fun MainScreen(openNoteId: String?, newType: String?) {
                     onSeeAll = { pinnedOnly -> navController.navigate("$LIST/$pinnedOnly") },
                     onSettings = { openTab(Tab.SETTINGS) },
                     onSearch = { navController.navigate(SEARCH) },
+                    onPremium = { navController.navigate(PREMIUM) },
                 )
             }
             composable("$EDITOR/{id}?date={date}&tool={tool}", arguments = listOf(dateArgument, toolArgument)) { entry ->
@@ -265,6 +279,7 @@ private fun MainScreen(openNoteId: String?, newType: String?) {
                     onTrash = { navController.navigate(TRASH) },
                 )
             }
+            composable(PREMIUM) { PremiumScreen(onBack = { navController.popBackStack() }) }
             composable(TRASH) {
                 TrashScreen(
                     notes = trash,
@@ -319,7 +334,11 @@ private fun MainScreen(openNoteId: String?, newType: String?) {
                 )
             }
             composable(Tab.SETTINGS.route) {
-                SettingsScreen(insets, onTrash = { navController.navigate(TRASH) })
+                SettingsScreen(
+                    insets,
+                    onTrash = { navController.navigate(TRASH) },
+                    onPremium = { navController.navigate(PREMIUM) },
+                )
             }
         }
     }

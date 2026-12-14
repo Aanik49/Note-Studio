@@ -118,9 +118,18 @@ Limits: a checklist cannot be ticked from its widget; pictures with a light back
 - Checklist, note editor and note lists share one soft gradient background (`ui/components/Page.kt`), with round top buttons, item cards, a progress bar, and the note body on a white sheet.
 - Checked on the phone in light and dark: checklist, editor; light only: note list. Not checked: coloured notes, edit/drag mode, checked items, Recently deleted screen, keyboard open.
 
+## Phase 9: ads and billing (built; no purchase tested yet)
+
+- Premium is a Play subscription (`premium`) that removes ads. Premium page from the home pill or Settings: prices from Play, restore, manage, status, errors. The plan is kept for offline use.
+- One banner on the Folders and Calendar tabs only. Consent (UMP) runs before the ad SDK; Settings shows "Ad privacy choices" where required.
+- The app now uses the network (ads, billing). Release builds show no ads until real AdMob IDs are set.
+- Verified: build, unit tests, lint, release build. On the phone: Premium page ("not on sale yet"), restore ("No subscription found"), test banners on both tabs, Home unchanged.
+- Not verified: a real purchase, pending, cancel and acknowledge (needs Play Console); the consent form (no AdMob account); no ads for a subscriber.
+- Pending from the spec's premium list: premium themes and fonts, advanced customization, templates, extra widgets, cloud sync. Purchases are not checked on a server.
+
 ## Next
 
-Check widgets on the phone, and photo and voice (Phase 6). Then Phase 9: ads and billing.
+Check widgets on the phone, and photo and voice (Phase 6). Set up the subscription and AdMob to test Phase 9. Then Phase 10: testing and release.
 
 ## Open questions
 1. Checklist reference: what does the row dot mean?

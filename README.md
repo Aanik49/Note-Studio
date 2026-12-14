@@ -27,3 +27,9 @@ The folder must exist.
 - `app/` application (packages: `ui`, `navigation`, `domain`, `data`)
 - `design/` mocks and `cut_assets.py`, which cuts app art from them (`python design/cut_assets.py`, needs Pillow and NumPy)
 - `docs/` architecture, design spec
+
+## Ads and Premium
+- Debug builds use Google's test AdMob IDs.
+- Release builds take real IDs from `~/.gradle/gradle.properties`: `admobAppId`, `admobBannerId`. Without them a release shows no ads.
+- Premium is a Play subscription with product ID `premium` (`PREMIUM_PRODUCT`). Create it in Play Console with at least one base plan, upload a build to a test track, and add license testers.
+- Before publishing: a privacy policy, a consent message in AdMob (Privacy & messaging), and the Play Data safety form (ads collect the advertising ID).

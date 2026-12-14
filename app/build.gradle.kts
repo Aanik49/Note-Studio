@@ -7,6 +7,11 @@ plugins {
 // Schemas are committed so every later version can migrate without losing notes.
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
+// Google's public test IDs. Real ones reach only release builds, from -PadmobAppId and -PadmobBannerId
+// or the same keys in ~/.gradle/gradle.properties. A release without them shows no ads.
+val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+val testBannerId = "ca-app-pub-3940256099942544/9214589741"
+
 android {
     namespace = "com.notestudio.app"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
@@ -22,7 +27,16 @@ android {
     // The migration test reads the committed schemas.
     sourceSets["androidTest"].assets.directories.add("schemas")
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = testAdmobAppId
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"$testBannerId\"")
+        }
         release {
+            val appId = providers.gradleProperty("admobAppId").orNull
+            val bannerId = providers.gradleProperty("admobBannerId").orNull.takeIf { appId != null }
+            // The SDK crashes at start without an app ID, even when it never loads an ad.
+            manifestPlaceholders["admobAppId"] = appId ?: testAdmobAppId
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"${bannerId.orEmpty()}\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -52,6 +66,9 @@ dependencies {
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+    implementation(libs.billing)
+    implementation(libs.play.ads)
+    implementation(libs.ump)
     ksp(libs.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)

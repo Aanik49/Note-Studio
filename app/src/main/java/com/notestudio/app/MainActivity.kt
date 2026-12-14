@@ -40,6 +40,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         awaitingResult = false
+        // A subscription can be bought, cancelled or lapse while the app is away.
+        (application as NoteStudioApp).billing.refresh()
     }
 
     override fun onStop() {

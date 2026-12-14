@@ -81,7 +81,7 @@ IDs are UUID strings (so restore can detect duplicates). Times are UTC epoch mil
 - **Reminders:** exact alarms when allowed, otherwise inexact with a visible notice. Rescheduled on boot, app update and time-zone change.
 - **Security:** PIN stored as salted PBKDF2 hash. Locked note title, content, checklist text and attachments encrypted with AES-GCM using an Android Keystore key. Biometric is an alternative to the PIN. Auto-lock after a chosen idle time.
 - **Backup:** ZIP with `manifest.json` (format version, checksums), `data.json`, `files/`. Restore validates first, then merges: same ID and same content is skipped, same ID with different content is imported as a copy. Keystore keys cannot leave the device, so locked notes are exported only re-encrypted with a backup password.
-- **Monetization:** ads never in editor or private screens. Test ad IDs in debug builds. Entitlement comes from Play Billing and is cached for offline use.
+- **Monetization:** one banner, only on the Folders and Calendar tabs, never in editor or private screens. Consent (UMP) before the ad SDK starts. Test ad IDs in debug builds. Premium removes ads. Entitlement comes from Play Billing and is cached for offline use.
 - **Google Drive:** optional, after local backup works.
 
 ## Roadmap

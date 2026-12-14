@@ -1,6 +1,5 @@
 package com.notestudio.app.ui.home
 
-import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -77,8 +75,6 @@ private val quickActions = listOf(
 )
 
 /** Announces a control whose feature is not built yet. */
-private typealias Pending = (feature: String, phase: Int) -> Unit
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -91,12 +87,9 @@ fun HomeScreen(
     onSeeAll: (pinnedOnly: Boolean) -> Unit,
     onSettings: () -> Unit,
     onSearch: () -> Unit,
+    onPremium: () -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val context = LocalContext.current
-    val pending: Pending = { feature, phase ->
-        Toast.makeText(context, "$feature arrives in Phase $phase", Toast.LENGTH_SHORT).show()
-    }
     var creating by rememberSaveable { mutableStateOf(false) }
     val create: (QuickAction) -> Unit = {
         when {
@@ -121,7 +114,7 @@ fun HomeScreen(
                 }
                 Column(Modifier.padding(horizontal = 41.mdp)) {
                     Spacer(Modifier.height(10.mdp))
-                    Header(onPremium = { pending("Premium", 9) }, onSettings = onSettings)
+                    Header(onPremium = onPremium, onSettings = onSettings)
                     Spacer(Modifier.height(46.mdp))
                     Text(
                         "${greetingFor(LocalTime.now().hour)} 👋",

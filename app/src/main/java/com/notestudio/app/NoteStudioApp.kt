@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.notestudio.app.billing.Billing
 import com.notestudio.app.data.AttachmentStore
 import com.notestudio.app.data.NoteRepository
 import com.notestudio.app.data.db.AppDatabase
@@ -54,6 +55,8 @@ class NoteStudioApp : Application() {
     val appLock: AppLock by lazy { AppLock(this, scope) }
 
     val appearance: AppearancePrefs by lazy { AppearancePrefs(this) }
+
+    val billing: Billing by lazy { Billing(this, scope) }
 
     override fun onCreate() {
         super.onCreate()
