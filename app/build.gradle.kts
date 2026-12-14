@@ -21,17 +21,30 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // The migration test reads the committed schemas.
     sourceSets["androidTest"].assets.directories.add("schemas")
+    // The upload key stays outside the project: set releaseStoreFile, releaseStorePassword,
+    // releaseKeyAlias and releaseKeyPassword in ~/.gradle/gradle.properties. Without them the
+    // release build comes out unsigned.
+    val storePath = providers.gradleProperty("releaseStoreFile").orNull
+    val uploadKey = storePath?.let { path ->
+        signingConfigs.create("release") {
+            storeFile = file(path)
+            storePassword = providers.gradleProperty("releaseStorePassword").get()
+            keyAlias = providers.gradleProperty("releaseKeyAlias").get()
+            keyPassword = providers.gradleProperty("releaseKeyPassword").get()
+        }
+    }
     buildTypes {
         debug {
             manifestPlaceholders["admobAppId"] = testAdmobAppId
             buildConfigField("String", "ADMOB_BANNER_ID", "\"$testBannerId\"")
         }
         release {
+            signingConfig = uploadKey
             val appId = providers.gradleProperty("admobAppId").orNull
             val bannerId = providers.gradleProperty("admobBannerId").orNull.takeIf { appId != null }
             // The SDK crashes at start without an app ID, even when it never loads an ad.

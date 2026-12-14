@@ -23,6 +23,8 @@ $env:JAVA_TOOL_OPTIONS = "-Djdk.net.unixdomain.tmpdir=F:/nstmp"
 ```
 The folder must exist.
 
+See `docs/RELEASE.md` for signing and publishing.
+
 ## Layout
 - `app/` application (packages: `ui`, `navigation`, `domain`, `data`)
 - `design/` mocks and `cut_assets.py`, which cuts app art from them (`python design/cut_assets.py`, needs Pillow and NumPy)

@@ -127,9 +127,17 @@ Limits: a checklist cannot be ticked from its widget; pictures with a light back
 - Not verified: a real purchase, pending, cancel and acknowledge (needs Play Console); the consent form (no AdMob account); no ads for a subscriber.
 - Pending from the spec's premium list: premium themes and fonts, advanced customization, templates, extra widgets, cloud sync. Purchases are not checked on a server.
 
+## Phase 10: testing and release (release prepared; not publishable yet)
+
+- Version 1.0.0. Release signing reads the upload key from `~/.gradle/gradle.properties`. `docs/RELEASE.md` has the steps; `docs/PRIVACY_POLICY.md` is a draft.
+- Fixed: system phone-to-phone transfer could copy notes, and locked notes would not open on the new phone. Now excluded.
+- Verified: build, unit tests, lint (0 errors), release bundle, 17 device tests. Minified release on the phone: note survives a force-stop, checklist, folders, calendar, settings, Premium, search, drawing; no crashes.
+- Not verified: other screen sizes and tablets (the PC has no emulator hypervisor driver), airplane mode, widgets on the home screen, photo, voice, reminder after reboot, backup in the release build, a purchase, the consent form.
+- Blocking a Play release: upload key, AdMob IDs, published privacy policy and its in-app link, subscription in Play Console.
+
 ## Next
 
-Check widgets on the phone, and photo and voice (Phase 6). Set up the subscription and AdMob to test Phase 9. Then Phase 10: testing and release.
+Check widgets, photo, voice and screen sizes. Then the Play Console steps in `docs/RELEASE.md`.
 
 ## Open questions
 1. Checklist reference: what does the row dot mean?

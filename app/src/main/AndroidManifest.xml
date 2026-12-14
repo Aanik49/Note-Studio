@@ -9,10 +9,12 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <!-- allowBackup off: notes are private; the app gets its own backup in Phase 7. -->
+    <!-- No system backup or phone-to-phone copy: notes are private and the key for locked ones cannot move.
+         The app has its own backup in Settings. -->
     <application
         android:name=".NoteStudioApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
