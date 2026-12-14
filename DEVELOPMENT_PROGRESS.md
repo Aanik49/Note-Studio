@@ -135,9 +135,15 @@ Limits: a checklist cannot be ticked from its widget; pictures with a light back
 - Not verified: other screen sizes and tablets (the PC has no emulator hypervisor driver), airplane mode, widgets on the home screen, photo, voice, reminder after reboot, backup in the release build, a purchase, the consent form.
 - Blocking a Play release: upload key, AdMob IDs, published privacy policy and its in-app link, subscription in Play Console.
 
+## Widgets checked on the phone
+
+- All three added to the home screen: draw, note picker, "+ Note", "+ List", open on tap, live update after ticking an item, dark theme.
+- Fixed: the sticky note widget ignored taps below its text.
+- Not checked: resizing, app lock and private notes on a widget (unit-tested only), after a reboot.
+
 ## Next
 
-Check widgets, photo, voice and screen sizes. Then the Play Console steps in `docs/RELEASE.md`.
+Check photo, voice and screen sizes. Then the Play Console steps in `docs/RELEASE.md`.
 
 ## Open questions
 1. Checklist reference: what does the row dot mean?

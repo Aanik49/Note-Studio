@@ -145,11 +145,14 @@ class StickyNoteWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent {
         ChosenNote(context) { note, colors ->
             val open = launch(context, EXTRA_NOTE_ID, note.id)
-            LazyColumn(frame(colors, NoteColor.of(note.colorKey)).clickable(open)) {
-                item {
-                    Column(GlanceModifier.fillMaxWidth().clickable(open)) {
-                        Text(note.displayTitle, style = TextStyle(colors.heading, 16.sp, FontWeight.Bold), maxLines = 2)
-                        Text(note.content, style = TextStyle(colors.heading, 14.sp))
+            // The list takes no taps below its text, so the frame around it opens the note there.
+            Column(frame(colors, NoteColor.of(note.colorKey)).clickable(open)) {
+                LazyColumn {
+                    item {
+                        Column(GlanceModifier.fillMaxWidth().clickable(open)) {
+                            Text(note.displayTitle, style = TextStyle(colors.heading, 16.sp, FontWeight.Bold), maxLines = 2)
+                            Text(note.content, style = TextStyle(colors.heading, 14.sp))
+                        }
                     }
                 }
             }
